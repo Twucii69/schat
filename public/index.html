@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Chat UI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1f1f1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .chat-container {
+      width: 400px;
+      height: 600px;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background-color: #4CAF50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    #chat {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .message {
+      max-width: 70%;
+      padding: 10px 15px;
+      border-radius: 10px;
+      background-color: #e4e4e4;
+      align-self: flex-start;
+    }
+
+    .message.user {
+      background-color: #dcf8c6;
+      align-self: flex-end;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .chat-input button {
+      padding: 15px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .chat-input button:hover {
+      background-color: #45a049;
+    }
+
+  </style>
+</head>
+<body>
+  
+  <div class="chat-container">
+    <div class="chat-header">Chat UI</div>
+
+    <div id="chat">
+      <div class="message">Hello! How can I help you?</div>
+      <div class="message user">I need some information.</div>
+      <div class="message">Sure! Please tell me more.</div>
+    </div>
+
+    <div class="chat-input">
+      <input id="msgInp" type="text" placeholder="Type your message...">
+      <button id="send">Send</button>
+    </div>
+    
+  </div>
+
+<script src=https://cdn.socket.io/4.7.2/socket.io.min.js>
+  
+</script>
+<script>
+  
+  const socket = io()
+  const sendBtn = document.getElementById('send')
+ const chatcon = document.getElementById("chat");
+ console.log("hello")
+
+  name = prompt("Enter Name tp Join") + ":";
+  
+
+  
+const appends = (message, position)=>{
+    
+    
+    const msgElement = document.createElement('div');
+    msgElement.innerText = message;
+    msgElement.style.color = "green";
+    
+    msgElement.classList.add("message");
+    msgElement.classList.add(position);
+    chatcon.appendChild(msgElement);
+    
+}
+
+const appen = (message, position)=>{
+    
+    
+    const msgElement = document.createElement('div');
+    msgElement.innerText = message;
+    
+    
+    msgElement.classList.add("message");
+    msgElement.classList.add(position);
+    chatcon.appendChild(msgElement);
+  
+}
+
+//own msg show 
+const append = (message, position)=>{
+    
+    
+    const sgElement = document.createElement('div');
+    sgElement.innerText = message;
+    
+    
+    sgElement.classList.add("message");
+    sgElement.classList.add(position);
+    chatcon.appendChild(sgElement);
+  document.getElementById("msgInp").value = "";
+}
+
+  
+  socket.emit("new-user-joined", name)
+  socket.on('user-joined', (name)=>{
+    appends(`${name}  Joined the chat`, 'message')
+  });
+  const msgInp1 = document.getElementById("msgInp");
+  socket.on('send', msgSend=>{
+    appen(msgSend, 'message');
+    
+  })
+
+  sendBtn.addEventListener("click", ()=>{
+    
+    console.log(msgInp1.value)
+    
+    
+    socket.emit("msge", `${name} ${msgInp1.value}`);
+    
+  append(msgInp1.value, 'user')
+
+  });
+  
+  
+</script>
+</body>
+</html>
